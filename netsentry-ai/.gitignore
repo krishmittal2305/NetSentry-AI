@@ -1,0 +1,14 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+.env
+
+# Large data
+ml/data/raw/*
+ml/data/processed/*
+
+# Saved models
+ml/saved_models/*.pkl
+ml/saved_models/*.h5
+ml/saved_models/*.pt
