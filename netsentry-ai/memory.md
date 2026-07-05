@@ -7,9 +7,9 @@ NetSentry AI is a Real-Time Network Threat & Performance Intelligence Platform d
 - Repo structure initialized
 - Project tracking (memory and plan) initialized
 - Phase 3: Dataset Acquisition & Exploratory Data Analysis (Notebooks created for NSL-KDD & CICIDS2017)
+- Phase 4: Data Preprocessing & Feature Engineering (Data mapped to 5 classes, scaled, and one-hot encoded; output saved to parquet)
 
 ## Pending Work
-- Phase 4: Data Preprocessing & Feature Engineering
 - Phase 5: Baseline Classification Model Training
 - Phase 6: Advanced Model Tuning & Explainability (SHAP)
 - Phase 7: Time-Series Forecasting Model Training

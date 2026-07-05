@@ -1,6 +1,6 @@
 # Plan
 
-**Current Status:** Entering Phase 4
+**Current Status:** Entering Phase 5
 
 ## Phases Checklist
 
@@ -8,7 +8,7 @@
 - [x] **Phase 1:** Repository Setup
 - [x] **Phase 2:** Project Tracking Initialization (memory.md & plan.md)
 - [x] **Phase 3:** Dataset Acquisition & Exploratory Data Analysis (Download and analyze CICIDS2017/NSL-KDD datasets)
-- [ ] **Phase 4:** Data Preprocessing & Feature Engineering (Clean data, handle missing values, select top features)
+- [x] **Phase 4:** Data Preprocessing & Feature Engineering (Clean data, handle missing values, select top features)
 - [ ] **Phase 5:** Baseline Classification Model Training (Train baseline XGBoost/LightGBM models)
 - [ ] **Phase 6:** Advanced Model Tuning & Explainability (Tune hyperparameters and integrate SHAP)
 - [ ] **Phase 7:** Time-Series Forecasting Model Training (Train Prophet/LSTM on traffic volumes)
