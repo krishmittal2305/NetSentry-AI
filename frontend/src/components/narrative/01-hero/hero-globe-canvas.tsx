@@ -113,16 +113,14 @@ function NetworkSphereGeometry() {
       {lines.map((segment, index) => {
         const points = segment.map((coord) => new THREE.Vector3(...coord));
         const geometry = new THREE.BufferGeometry().setFromPoints(points);
+        const material = new THREE.LineBasicMaterial({
+          color: "#4facfe",
+          transparent: true,
+          opacity: 0.22,
+        });
+        const lineObj = new THREE.Line(geometry, material);
 
-        return (
-          <line key={`line-${index}`} geometry={geometry}>
-            <lineBasicMaterial
-              color="#4facfe"
-              transparent
-              opacity={0.22}
-            />
-          </line>
-        );
+        return <primitive key={`line-${index}`} object={lineObj} />;
       })}
     </group>
   );
