@@ -60,11 +60,8 @@ export function HeroTypography() {
     };
   }, []);
 
-  const scrollToSection = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
+  const navigateTo = (path: string) => {
+    window.location.href = path;
   };
 
   return (
@@ -122,14 +119,14 @@ export function HeroTypography() {
           variant="primary"
           size="lg"
           icon={<ArrowRight className="w-4 h-4" />}
-          onClick={() => scrollToSection("08-simulator")}
+          onClick={() => navigateTo("/soc-demo")}
         >
           Launch SOC
         </AnimatedButton>
         <AnimatedButton
           variant="secondary"
           size="lg"
-          onClick={() => scrollToSection("03-architecture")}
+          onClick={() => navigateTo("/platform")}
         >
           Explore Architecture
         </AnimatedButton>

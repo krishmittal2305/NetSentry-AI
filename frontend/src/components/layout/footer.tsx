@@ -20,19 +20,13 @@ interface FooterColumn {
 
 const FOOTER_COLUMNS: readonly FooterColumn[] = [
   {
-    title: "DOCUMENTARY JOURNEY",
+    title: "PLATFORM",
     links: [
-      { label: "01. Orbital Sentinel Hero", href: "#01-hero" },
-      { label: "02. The SOC Crisis Story", href: "#02-problem" },
-      { label: "03. Intelligence Pipeline", href: "#03-architecture" },
-      { label: "04. Live Threat Feed", href: "#04-threat-feed" },
-      { label: "05. SHAP Explainability", href: "#05-shap", badge: "AI" },
-      { label: "06. Prophet Forecasting", href: "#06-forecasting" },
-      { label: "07. Network Topology Mesh", href: "#07-topology", badge: "3D" },
-      { label: "08. Attack Simulation Engine", href: "#08-simulator" },
-      { label: "09. Model Performance", href: "#09-analytics" },
-      { label: "10. Enterprise Value", href: "#10-value" },
-      { label: "11. Final SOC CTA", href: "#11-cta" },
+      { label: "Architecture", href: "/platform" },
+      { label: "Live Threat Feed", href: "/soc-demo" },
+      { label: "Attack Simulation", href: "/soc-demo" },
+      { label: "Traffic Forecasting", href: "/analytics" },
+      { label: "Explainable AI (SHAP)", href: "/analytics" },
     ],
   },
   {
@@ -51,22 +45,22 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
   {
     title: "ARCHITECTURE MODULES",
     links: [
-      { label: "eBPF Packet Mirroring", href: "#03-architecture" },
-      { label: "Suricata IDS Sensor Mesh", href: "#03-architecture" },
-      { label: "Feature Engineering Pipeline", href: "#03-architecture" },
-      { label: "Sub-Millisecond DPI Engine", href: "#03-architecture" },
-      { label: "Causal SHAP NLP Synthesizer", href: "#05-shap" },
-      { label: "Automated SOC Firewall Gate", href: "#08-simulator" },
+      { label: "eBPF Packet Mirroring", href: "/platform" },
+      { label: "Suricata IDS Sensor Mesh", href: "/platform" },
+      { label: "Feature Engineering Pipeline", href: "/platform" },
+      { label: "Sub-Millisecond DPI Engine", href: "/platform" },
+      { label: "Causal SHAP NLP Synthesizer", href: "/analytics" },
+      { label: "Automated SOC Firewall Gate", href: "/soc-demo" },
     ],
   },
   {
     title: "DOCUMENTATION & RESEARCH",
     links: [
-      { label: "CICIDS2017 Benchmark Report", href: "https://github.com/krishmittal2305/NetSentry-AI#readme" },
-      { label: "XGBoost vs LightGBM Paper", href: "#09-analytics" },
-      { label: "SHAP Causal Attribution Theory", href: "#05-shap" },
-      { label: "eBPF Deployment Specification", href: "https://github.com/krishmittal2305/NetSentry-AI#readme" },
-      { label: "BGP RTBH Mitigation Rulebook", href: "#08-simulator" },
+      { label: "CICIDS2017 Benchmark Report", href: "/documentation" },
+      { label: "XGBoost vs LightGBM Paper", href: "/documentation" },
+      { label: "SHAP Causal Attribution Theory", href: "/documentation" },
+      { label: "eBPF Deployment Specification", href: "/documentation" },
+      { label: "BGP RTBH Mitigation Rulebook", href: "/documentation" },
       { label: "MIT Open-Source License", href: "https://github.com/krishmittal2305/NetSentry-AI/blob/main/LICENSE" },
     ],
   },
@@ -78,7 +72,7 @@ const FOOTER_COLUMNS: readonly FooterColumn[] = [
       { label: "Release Notes (v2.4.0)", href: "https://github.com/krishmittal2305/NetSentry-AI/releases", badge: "STABLE" },
       { label: "Enterprise Security Advisory", href: "https://github.com/krishmittal2305/NetSentry-AI/security" },
       { label: "SOC Analyst Forum", href: "https://github.com/krishmittal2305/NetSentry-AI/discussions" },
-      { label: "Live System Uptime", href: "#04-threat-feed", badge: "99.99%" },
+      { label: "Live System Uptime", href: "/soc-demo", badge: "99.99%" },
     ],
   },
 ];

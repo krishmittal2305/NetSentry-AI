@@ -36,7 +36,7 @@ export function ApiHealthBadge() {
     data?.status === "SIMULATION_MODE" || isOffline || isError || !data;
 
   return (
-    <div className="fixed top-4 right-4 z-50 flex flex-col items-end gap-2">
+    <div className="fixed bottom-4 right-4 z-50 flex flex-col-reverse items-end gap-2">
       {/* Primary Floating pill */}
       <button
         type="button"

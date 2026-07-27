@@ -6,6 +6,8 @@ import { QueryProvider } from "@/providers/query-provider";
 import { NoiseLayer } from "@/components/background/noise-layer";
 import { AnimatedGrid } from "@/components/background/animated-grid";
 import { GlobalBackgroundEngine } from "@/components/background/global-background-engine";
+import { Navbar } from "@/components/layout/navbar";
+import { Footer } from "@/components/layout/footer";
 import "./globals.css";
 
 const inter = Inter({
@@ -124,8 +126,16 @@ export default function RootLayout({
               {/* 60 FPS Canvas Particle & Network Node Engine */}
               <GlobalBackgroundEngine />
 
+              {/* Global Navigation */}
+              <Navbar />
+
               {/* Main Keynote Content Stream */}
-              <main className="relative z-20 w-full">{children}</main>
+              <main className="relative z-20 w-full min-h-screen flex flex-col">{children}</main>
+
+              {/* Global Footer */}
+              <div className="relative z-20 w-full">
+                <Footer />
+              </div>
             </LenisProvider>
           </ThemeProvider>
         </QueryProvider>
