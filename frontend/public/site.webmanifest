@@ -1,0 +1,10 @@
+{
+  "name": "NetSentry AI — Explainable Network Intrusion Detection",
+  "short_name": "NetSentry AI",
+  "description": "Sub-millisecond XGBoost classification, SHAP causal attribution, and Prophet traffic forecasting for enterprise SOCs.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#020617",
+  "theme_color": "#020617",
+  "icons": []
+}
