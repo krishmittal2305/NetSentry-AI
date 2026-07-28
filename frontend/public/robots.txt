@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://netsentry-ai.vercel.app/sitemap.xml

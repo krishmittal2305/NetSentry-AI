@@ -44,7 +44,13 @@
   },
   "overrides": {
     "@react-three/drei": {
-      "@react-three/fiber": "$@react-three/fiber"
+      "@react-three/fiber": "$@react-three/fiber",
+      "react": "$react",
+      "react-dom": "$react-dom"
+    },
+    "@react-three/fiber": {
+      "react": "$react",
+      "react-dom": "$react-dom"
     }
   }
 }
