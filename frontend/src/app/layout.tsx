@@ -3,9 +3,7 @@ import { Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { LenisProvider } from "@/providers/lenis-provider";
 import { QueryProvider } from "@/providers/query-provider";
-import { NoiseLayer } from "@/components/background/noise-layer";
 import { AnimatedGrid } from "@/components/background/animated-grid";
-import { GlobalBackgroundEngine } from "@/components/background/global-background-engine";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import "./globals.css";
@@ -35,23 +33,22 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_APP_URL || "https://netsentry-ai.vercel.app"
   ),
   title: {
-    default: "NetSentry AI — Enterprise Security Keynote & Explainable Intrusion Detection",
-    template: "%s | NetSentry AI Enterprise",
+    default: "NetSentry AI — Explainable Network Intrusion Detection",
+    template: "%s | NetSentry AI",
   },
   description:
-    "Explore the lifecycle of a cyber attack. NetSentry AI integrates local-first XGBoost DPI classification, exact SHAP causal explainability, and Prophet 60-period traffic forecasting for modern SOCs.",
+    "Sub-millisecond threat detection powered by XGBoost, SHAP explainability, and Prophet forecasting. Built for modern Security Operations Centers.",
   keywords: [
     "NetSentry AI",
     "Cybersecurity",
     "SHAP Explainable AI",
     "XGBoost IDS",
-    "Facebook Prophet",
+    "Network Security",
     "SOC Intelligence",
-    "CICIDS2017 Benchmark",
-    "Network Topology Mesh",
+    "Intrusion Detection",
   ],
-  authors: [{ name: "NetSentry Engineering Team" }],
-  creator: "NetSentry AI Open-Source Project",
+  authors: [{ name: "NetSentry AI Team" }],
+  creator: "NetSentry AI",
   publisher: "NetSentry AI",
   formatDetection: {
     email: false,
@@ -62,26 +59,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: "https://netsentry-ai.vercel.app",
-    siteName: "NetSentry AI Enterprise Security Keynote",
-    title: "NetSentry AI — From Detection to Prediction. Built for the Modern SOC.",
+    siteName: "NetSentry AI",
+    title: "NetSentry AI — Detect. Explain. Predict.",
     description:
-      "Sub-millisecond XGBoost classification, exact SHAP causal attribution, and 60-period Prophet traffic forecasting.",
+      "Sub-millisecond XGBoost classification, SHAP causal attribution, and Prophet traffic forecasting for enterprise SOCs.",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "NetSentry AI Control Center Keynote Preview",
+        alt: "NetSentry AI Platform",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "NetSentry AI — Enterprise Security Keynote & Explainable IDS",
+    title: "NetSentry AI — Detect. Explain. Predict.",
     description:
-      "Sub-millisecond XGBoost DPI classification, SHAP causal attribution, and Prophet 60-period forecasting.",
+      "Sub-millisecond threat detection with explainable AI for enterprise networks.",
     images: ["/og-image.png"],
-    creator: "@NetSentryAI",
   },
   robots: {
     index: true,
@@ -113,26 +109,22 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable} dark`}
       suppressHydrationWarning
     >
-      <body className="min-h-screen bg-[#020617] text-slate-50 selection:bg-sky-500/30 selection:text-sky-200">
+      <body className="min-h-screen bg-[#020617] text-slate-50">
         <QueryProvider>
           <ThemeProvider>
             <LenisProvider>
-              {/* Film Grain Noise Texture preventing OLED banding */}
-              <NoiseLayer />
-
-              {/* Asymmetric 12-Column Perspective Grid & Volumetric Glow */}
+              {/* Subtle architectural grid — no heavy canvas or noise */}
               <AnimatedGrid />
-
-              {/* 60 FPS Canvas Particle & Network Node Engine */}
-              <GlobalBackgroundEngine />
 
               {/* Global Navigation */}
               <Navbar />
 
-              {/* Main Keynote Content Stream */}
-              <main className="relative z-20 w-full min-h-screen flex flex-col">{children}</main>
+              {/* Page Content */}
+              <main className="relative z-20 w-full min-h-screen flex flex-col">
+                {children}
+              </main>
 
-              {/* Global Footer */}
+              {/* Footer */}
               <div className="relative z-20 w-full">
                 <Footer />
               </div>

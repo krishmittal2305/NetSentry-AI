@@ -1,30 +1,40 @@
+"use client";
+
 import React from "react";
-import { SectionWrapper } from "@/components/ui/section-wrapper";
-import { HeroTypography } from "./hero-typography";
+import { HeroContent } from "./hero-typography";
 import { HeroGlobeCanvas } from "./hero-globe-canvas";
 
 /**
- * Section 01: The Global Network Surface (Hero)
- * Assembles an Apple Keynote / Palantir atmosphere with 3D orbital sphere,
- * staggered typography reveal, and live SOC telemetry cards.
+ * Hero Section — Full-width centered layout with the 3D globe
+ * as an atmospheric backdrop behind confident, centered typography.
  */
 export function HeroSection() {
   return (
-    <SectionWrapper
-      id="01-hero"
-      background="transparent"
-      className="pt-28 pb-20 md:py-32"
-      containerClassName="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center"
+    <section
+      id="hero"
+      className="relative w-full min-h-[90vh] flex items-center justify-center overflow-hidden"
     >
-      {/* Left Column: Staggered Typography, Badges, CTAs, and KPIs (7 Cols) */}
-      <div className="lg:col-span-7 order-2 lg:order-1">
-        <HeroTypography />
-      </div>
-
-      {/* Right Column: 3D Interactive Network Sphere Canvas (5 Cols) */}
-      <div className="lg:col-span-5 order-1 lg:order-2 flex items-center justify-center">
+      {/* 3D Globe — atmospheric backdrop */}
+      <div className="absolute inset-0 z-0 flex items-center justify-center opacity-50 pointer-events-none">
         <HeroGlobeCanvas />
       </div>
-    </SectionWrapper>
+
+      {/* Radial gradient overlay for text readability */}
+      <div
+        className="absolute inset-0 z-[1] pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 80% 60% at 50% 50%, transparent 30%, #020617 75%)",
+        }}
+      />
+
+      {/* Content — centered, on top */}
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-6">
+        <HeroContent />
+      </div>
+
+      {/* Bottom fade to next section */}
+      <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-t from-[#020617] to-transparent z-[2] pointer-events-none" />
+    </section>
   );
 }

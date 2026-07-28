@@ -1,115 +1,95 @@
 "use client";
 
 import React from "react";
-import {
-  ShieldCheck,
-  Play,
-  Layers,
-  Github,
-  BookOpen,
-  ArrowUpRight,
-  CheckCircle2,
-} from "lucide-react";
+import { Play, Layers, Github, ArrowUpRight } from "lucide-react";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
-import { SectionTitle, BodyLarge } from "@/components/ui/typography";
-import { CtaCinematicStage } from "./cta-cinematic-stage";
-import { useSimulationStore } from "@/stores/simulation-store";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 /**
- * Section 11: Final CTA (The Premium Calmed Ending)
- * Dark cinematic scene where network stabilizes, threat indicators vanish,
- * nodes become emerald healthy, and ambient cyan/emerald lighting settles.
+ * Final CTA — Clean, confident closing section.
  */
 export function CtaSection() {
-  const { resetSimulation } = useSimulationStore();
-
-  const handleLaunchDemo = () => {
-    resetSimulation();
-    window.location.href = "/soc-demo";
-  };
-
-  const handleViewArchitecture = () => {
-    window.location.href = "/platform";
-  };
+  const router = useRouter();
 
   return (
     <SectionWrapper
-      id="11-cta"
+      id="cta"
       background="canvas"
-      className="relative py-28 md:py-36 overflow-hidden border-t border-slate-900"
+      className="relative py-32 md:py-40 overflow-hidden border-t border-slate-900/50"
     >
-      {/* Calmed 60 FPS Canvas Background Stage */}
-      <CtaCinematicStage />
+      {/* Ambient glow */}
+      <div
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full pointer-events-none opacity-20"
+        style={{
+          background:
+            "radial-gradient(ellipse, rgba(79, 172, 254, 0.3) 0%, rgba(16, 185, 129, 0.15) 40%, transparent 70%)",
+        }}
+      />
 
-      <div className="relative z-10 max-w-4xl mx-auto text-center space-y-8">
-        {/* Stabilized Mesh Status Pill */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/40 text-xs font-mono text-emerald-400 font-bold shadow-glow-cyan animate-pulse">
-          <CheckCircle2 className="w-4 h-4" />
-          <span>ENTERPRISE MESH STABILIZED • ALL THREAT VECTORS CONTAINED</span>
-        </div>
+      <div className="relative z-10 max-w-3xl mx-auto text-center space-y-8">
+        {/* Headline */}
+        <h2 className="font-display font-bold text-4xl sm:text-5xl md:text-6xl tracking-tight text-white leading-[1.1]">
+          From detection to prediction.
+          <br />
+          <span className="text-gradient-emerald">
+            Built for the modern SOC.
+          </span>
+        </h2>
 
-        {/* Cinematic Headline */}
-        <div className="space-y-4">
-          <SectionTitle className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-display font-extrabold tracking-tight">
-            From Detection to Prediction.
-            <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-sky-400 to-purple-400">
-              Built for the Modern SOC.
-            </span>
-          </SectionTitle>
-          <BodyLarge className="max-w-2xl mx-auto text-slate-300 leading-relaxed">
-            Eliminate alert fatigue. Equip your security operations center with
-            local-first XGBoost DPI classification, exact SHAP causal
-            narratives, and Prophet-ARIMA capacity forecasting.
-          </BodyLarge>
-        </div>
+        <p className="text-lg text-slate-400 max-w-xl mx-auto leading-relaxed">
+          Eliminate alert fatigue with explainable AI that shows you exactly why
+          every threat was flagged.
+        </p>
 
-        {/* 4 Interactive Action Buttons */}
+        {/* Buttons */}
         <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
           <button
             type="button"
-            onClick={handleLaunchDemo}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-button bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono font-bold text-xs uppercase tracking-wider transition-all shadow-glow-cyan hover:scale-105 cursor-pointer"
+            onClick={() => router.push("/soc-demo")}
+            className="group inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-white text-slate-950 font-semibold text-sm transition-all hover:shadow-[0_0_30px_rgba(255,255,255,0.15)] hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
           >
             <Play className="w-4 h-4 fill-slate-950" />
-            <span>LAUNCH LIVE DEMO</span>
+            <span>Launch Live Demo</span>
           </button>
 
           <button
             type="button"
-            onClick={handleViewArchitecture}
-            className="inline-flex items-center gap-2 px-6 py-3.5 rounded-button bg-slate-900 hover:bg-slate-800 border border-slate-700 hover:border-sky-400 text-slate-200 font-mono font-bold text-xs uppercase tracking-wider transition-all cursor-pointer"
+            onClick={() => router.push("/platform")}
+            className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-slate-700 text-slate-300 font-semibold text-sm transition-all hover:border-slate-500 hover:text-white hover:bg-slate-900/50 cursor-pointer"
           >
             <Layers className="w-4 h-4 text-sky-400" />
-            <span>VIEW ARCHITECTURE</span>
+            <span>View Architecture</span>
           </button>
+        </div>
 
+        <div className="flex items-center justify-center gap-6 pt-4">
           <a
             href="https://github.com/krishmittal2305/NetSentry-AI"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-button bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white font-mono text-xs uppercase tracking-wider transition-all"
+            className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-300 transition-colors"
           >
             <Github className="w-4 h-4" />
-            <span>GITHUB REPOSITORY</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
+            <span>GitHub</span>
+            <ArrowUpRight className="w-3 h-3" />
           </a>
-
-          <a
+          <Link
             href="/documentation"
-            className="inline-flex items-center gap-2 px-5 py-3.5 rounded-button bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white font-mono text-xs uppercase tracking-wider transition-all"
+            className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-slate-300 transition-colors"
           >
-            <BookOpen className="w-4 h-4 text-purple-400" />
-            <span>DOCUMENTATION</span>
-            <ArrowUpRight className="w-3.5 h-3.5 text-slate-500" />
-          </a>
+            <span>Documentation</span>
+            <ArrowUpRight className="w-3 h-3" />
+          </Link>
         </div>
 
-        {/* Enterprise Credibility Footer note */}
-        <div className="pt-6 text-xs font-mono text-slate-400 flex flex-wrap items-center justify-center gap-6">
-          <span>✓ CICIDS2017 NETWORK BENCHMARK</span>
-          <span>✓ LOCAL-FIRST EBPF INGESTION</span>
-          <span>✓ ZERO BLACK-BOX AMBIGUITY</span>
+        {/* Trust signals */}
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 pt-6 text-xs font-mono text-slate-600">
+          <span>CICIDS2017 Benchmark</span>
+          <span>·</span>
+          <span>Local-First Architecture</span>
+          <span>·</span>
+          <span>Zero Black-Box AI</span>
         </div>
       </div>
     </SectionWrapper>

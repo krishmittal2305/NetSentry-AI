@@ -2,46 +2,42 @@
 
 import React from "react";
 import { SectionWrapper } from "@/components/ui/section-wrapper";
-import { SectionTitle, BodyLarge } from "@/components/ui/typography";
 import { WorkflowPipelineFlow } from "./workflow-pipeline-flow";
 import { OutcomeMetricsGrid } from "./outcome-metrics-grid";
 
 /**
- * Section 10: Enterprise Value & The Modern SOC Workflow
- * Illustrates outcomes rather than features: Faster detection, Explainable AI,
- * Reduced analyst workload, Capacity forecasting, Local-first deployment, and
- * Enterprise-ready architecture.
+ * Enterprise Value — Outcomes over features.
  */
 export function ValueSection() {
   return (
     <SectionWrapper
-      id="10-value"
+      id="enterprise-value"
       background="elevated"
       className="py-24 md:py-32"
     >
       {/* Section Header */}
-      <div className="max-w-4xl space-y-4 mb-8">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono text-emerald-400">
-          <span>10 / ENTERPRISE VALUE — THE MODERN SOC WORKFLOW</span>
+      <div className="max-w-3xl space-y-5 mb-14">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-xs font-medium text-emerald-400">
+          Enterprise Ready
         </div>
-        <SectionTitle>
-          Outcomes over features. How NetSentry AI transforms enterprise defense.
-        </SectionTitle>
-        <BodyLarge>
-          Traditional intrusion detection tools generate thousands of opaque false
-          alarms, forcing analysts to manually triage alerts. NetSentry AI integrates
-          sub-millisecond XGBoost classification, exact SHAP causal explanations,
-          and Prophet-ARIMA capacity forecasting into a unified, local-first
-          workflow that cuts analyst workload by 68%.
-        </BodyLarge>
+        <h2 className="font-display font-bold text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white leading-tight">
+          Built for Security Operations Centers
+          <br />
+          <span className="text-slate-400">that can't afford downtime.</span>
+        </h2>
+        <p className="text-base sm:text-lg text-slate-400 leading-relaxed max-w-2xl">
+          NetSentry AI cuts analyst workload by 68% with autonomous triage,
+          causal explanations for every alert, and capacity forecasting that
+          prevents outages before they happen.
+        </p>
       </div>
 
-      {/* Quantified Outcome KPI Grid */}
-      <div className="mb-8">
+      {/* KPI Grid */}
+      <div className="mb-10">
         <OutcomeMetricsGrid />
       </div>
 
-      {/* Animated 7-Step Enterprise SOC Process Flow */}
+      {/* Workflow Pipeline */}
       <div>
         <WorkflowPipelineFlow />
       </div>

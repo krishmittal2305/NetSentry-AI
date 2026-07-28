@@ -1,159 +1,175 @@
 "use client";
 
-import React, { useRef, useMemo, useState } from "react";
+import React, { useRef, useMemo } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 
-interface HubNode {
-  position: [number, number, number];
-  label: string;
-  isThreat?: boolean;
-}
-
-const GLOBAL_SOC_HUBS: HubNode[] = [
-  { position: [1.8, 0.9, 1.2], label: "LONDON_SOC" },
-  { position: [-1.6, 1.1, 1.4], label: "NYC_CORE" },
-  { position: [2.1, 0.4, -1.5], label: "TOKYO_EDGE" },
-  { position: [1.2, 1.5, -1.8], label: "FRANKFURT_GW" },
-  { position: [-2.2, -0.6, -1.2], label: "SYDNEY_NODE" },
-  { position: [0.5, -2.1, 1.2], label: "SAO_PAULO_HUB" },
-  { position: [-0.9, -1.8, -1.6], label: "SINGAPORE_HQ" },
-  { position: [1.5, -1.2, 1.9], label: "ZURICH_VAULT", isThreat: true },
+const GLOBAL_SOC_HUBS: { position: [number, number, number]; isThreat?: boolean }[] = [
+  { position: [1.8, 0.9, 1.2] },
+  { position: [-1.6, 1.1, 1.4] },
+  { position: [2.1, 0.4, -1.5] },
+  { position: [1.2, 1.5, -1.8] },
+  { position: [-2.2, -0.6, -1.2] },
+  { position: [0.5, -2.1, 1.2] },
+  { position: [-0.9, -1.8, -1.6] },
+  { position: [1.5, -1.2, 1.9], isThreat: true },
+  { position: [-1.4, 0.3, 2.1] },
+  { position: [0.8, 2.0, 0.5] },
+  { position: [-0.5, -0.8, 2.3] },
+  { position: [2.0, -0.3, -0.8], isThreat: true },
 ];
 
-function NetworkSphereGeometry() {
-  const sphereRef = useRef<THREE.Group>(null);
-  const [hoveredNode, setHoveredNode] = useState<string | null>(null);
+/** Traveling data packet along a geodesic edge */
+function TravelingPacket({
+  start,
+  end,
+  speed,
+  color,
+}: {
+  start: THREE.Vector3;
+  end: THREE.Vector3;
+  speed: number;
+  color: string;
+}) {
+  const ref = useRef<THREE.Mesh>(null);
+  const progress = useRef(Math.random()); // random start offset
 
-  // Generate geodesic lines between hubs
-  const lines = useMemo(() => {
-    const segments: [number, number, number][][] = [];
+  useFrame((_, delta) => {
+    progress.current += delta * speed;
+    if (progress.current > 1) progress.current = 0;
+
+    if (ref.current) {
+      ref.current.position.lerpVectors(start, end, progress.current);
+    }
+  });
+
+  return (
+    <mesh ref={ref}>
+      <sphereGeometry args={[0.04, 8, 8]} />
+      <meshBasicMaterial color={color} transparent opacity={0.9} />
+    </mesh>
+  );
+}
+
+function NetworkSphere() {
+  const groupRef = useRef<THREE.Group>(null);
+
+  const { lines, packets } = useMemo(() => {
+    const segments: { from: THREE.Vector3; to: THREE.Vector3 }[] = [];
+    const pkts: { from: THREE.Vector3; to: THREE.Vector3; isThreat: boolean }[] = [];
+
     for (let i = 0; i < GLOBAL_SOC_HUBS.length; i++) {
       for (let j = i + 1; j < GLOBAL_SOC_HUBS.length; j++) {
         const p1 = new THREE.Vector3(...GLOBAL_SOC_HUBS[i].position);
         const p2 = new THREE.Vector3(...GLOBAL_SOC_HUBS[j].position);
         const dist = p1.distanceTo(p2);
-        if (dist < 4.2) {
-          segments.push([
-            GLOBAL_SOC_HUBS[i].position,
-            GLOBAL_SOC_HUBS[j].position,
-          ]);
+        if (dist < 3.6) {
+          segments.push({ from: p1, to: p2 });
+          // ~30% of edges get a traveling packet
+          if (Math.random() < 0.3) {
+            pkts.push({
+              from: p1,
+              to: p2,
+              isThreat: !!(GLOBAL_SOC_HUBS[i].isThreat || GLOBAL_SOC_HUBS[j].isThreat),
+            });
+          }
         }
       }
     }
-    return segments;
+    return { lines: segments, packets: pkts };
   }, []);
 
-  // Animate slow orbital drift
   useFrame((_, delta) => {
-    if (sphereRef.current) {
-      sphereRef.current.rotation.y += delta * 0.12;
-      sphereRef.current.rotation.x = Math.sin(Date.now() * 0.0003) * 0.15;
+    if (groupRef.current) {
+      groupRef.current.rotation.y += delta * 0.08;
+      groupRef.current.rotation.x = Math.sin(Date.now() * 0.0002) * 0.1;
     }
   });
 
   return (
-    <group ref={sphereRef}>
-      {/* Translucent inner sphere wireframe */}
+    <group ref={groupRef}>
+      {/* Wireframe sphere shell */}
       <mesh>
-        <sphereGeometry args={[2.5, 32, 32]} />
-        <meshBasicMaterial
-          color="#0f172a"
-          wireframe
-          transparent
-          opacity={0.12}
-        />
+        <sphereGeometry args={[2.5, 48, 48]} />
+        <meshBasicMaterial color="#0f172a" wireframe transparent opacity={0.08} />
       </mesh>
 
-      {/* Atmospheric Outer Corona */}
-      <mesh scale={1.05}>
+      {/* Atmospheric outer glow */}
+      <mesh scale={1.08}>
         <sphereGeometry args={[2.5, 32, 32]} />
-        <meshBasicMaterial
-          color="#4facfe"
-          transparent
-          opacity={0.04}
-          side={THREE.BackSide}
-        />
+        <meshBasicMaterial color="#4facfe" transparent opacity={0.03} side={THREE.BackSide} />
       </mesh>
 
-      {/* Connected SOC Nodes */}
+      {/* Hub nodes */}
       {GLOBAL_SOC_HUBS.map((hub, idx) => {
-        const isHovered = hoveredNode === hub.label;
-        const color = hub.isThreat ? "#ef4444" : isHovered ? "#38bdf8" : "#4facfe";
-        const size = isHovered ? 0.16 : 0.11;
-
+        const color = hub.isThreat ? "#ef4444" : "#4facfe";
         return (
-          <group key={hub.label} position={hub.position}>
-            {/* Glowing outer aura */}
-            <mesh
-              onPointerOver={(e) => {
-                e.stopPropagation();
-                setHoveredNode(hub.label);
-              }}
-              onPointerOut={() => setHoveredNode(null)}
-            >
-              <sphereGeometry args={[size * 1.8, 16, 16]} />
-              <meshBasicMaterial
-                color={color}
-                transparent
-                opacity={0.25}
-              />
-            </mesh>
-            {/* Core sphere */}
+          <group key={idx} position={hub.position}>
+            {/* Glow aura */}
             <mesh>
-              <sphereGeometry args={[size, 16, 16]} />
+              <sphereGeometry args={[0.18, 16, 16]} />
+              <meshBasicMaterial color={color} transparent opacity={0.15} />
+            </mesh>
+            {/* Core dot */}
+            <mesh>
+              <sphereGeometry args={[0.07, 12, 12]} />
               <meshBasicMaterial color={color} />
             </mesh>
           </group>
         );
       })}
 
-      {/* Fiber Lines connecting nodes */}
-      {lines.map((segment, index) => {
-        const points = segment.map((coord) => new THREE.Vector3(...coord));
-        const geometry = new THREE.BufferGeometry().setFromPoints(points);
-        const material = new THREE.LineBasicMaterial({
-          color: "#4facfe",
-          transparent: true,
-          opacity: 0.22,
-        });
-        const lineObj = new THREE.Line(geometry, material);
-
-        return <primitive key={`line-${index}`} object={lineObj} />;
+      {/* Edge lines */}
+      {lines.map((seg, i) => {
+        const points = [seg.from, seg.to];
+        const geo = new THREE.BufferGeometry().setFromPoints(points);
+        return (
+          <lineSegments key={`l-${i}`} geometry={geo}>
+            <lineBasicMaterial color="#4facfe" transparent opacity={0.12} />
+          </lineSegments>
+        );
       })}
+
+      {/* Traveling data packets */}
+      {packets.map((pkt, i) => (
+        <TravelingPacket
+          key={`p-${i}`}
+          start={pkt.from}
+          end={pkt.to}
+          speed={0.15 + Math.random() * 0.1}
+          color={pkt.isThreat ? "#ef4444" : "#10b981"}
+        />
+      ))}
     </group>
   );
 }
 
 /**
- * Three.js / React Three Fiber interactive 3D network sphere with connected SOC hubs,
- * traveling packets, and orbital camera drift.
+ * 3D Network Globe — larger atmospheric orb with animated traveling packets.
+ * Used as a full-viewport backdrop in the hero section.
  */
 export function HeroGlobeCanvas() {
   return (
-    <div className="relative w-full h-[380px] sm:h-[480px] lg:h-[620px] flex items-center justify-center cursor-grab active:cursor-grabbing">
+    <div className="w-full h-full min-h-[500px] flex items-center justify-center">
       <Canvas
-        camera={{ position: [0, 0, 7], fov: 42 }}
-        dpr={[1, 2]}
+        camera={{ position: [0, 0, 7.5], fov: 38 }}
+        dpr={[1, 1.5]}
         gl={{ antialias: true, alpha: true }}
+        style={{ width: "100%", height: "100%" }}
       >
-        <ambientLight intensity={0.8} />
-        <pointLight position={[10, 10, 10]} intensity={1.5} color="#4facfe" />
-        <pointLight position={[-10, -10, -10]} intensity={0.8} color="#10b981" />
-        <NetworkSphereGeometry />
+        <ambientLight intensity={0.5} />
+        <pointLight position={[10, 10, 10]} intensity={1} color="#4facfe" />
+        <pointLight position={[-8, -8, -8]} intensity={0.5} color="#10b981" />
+        <NetworkSphere />
         <OrbitControls
           enableZoom={false}
           enablePan={false}
-          rotateSpeed={0.4}
-          autoRotate={false}
+          rotateSpeed={0.3}
+          autoRotate
+          autoRotateSpeed={0.3}
         />
       </Canvas>
-
-      {/* Subtle overlay indicator */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-slate-900/60 border border-sky-400/20 backdrop-blur-md text-[11px] font-mono text-slate-400 select-none pointer-events-none">
-        ORBITAL VIEW — DRAG TO ROTATE
-      </div>
     </div>
   );
 }

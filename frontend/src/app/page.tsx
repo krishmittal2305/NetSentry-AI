@@ -2,14 +2,13 @@
 
 import React from "react";
 import { ErrorBoundary } from "@/components/global/error-boundary";
-import { ApiHealthBadge } from "@/components/global/api-health-badge";
 import { HeroSection } from "@/components/narrative/01-hero/hero-section";
 import { ProblemSection } from "@/components/narrative/02-problem/problem-section";
 import dynamic from "next/dynamic";
 import { SectionLoaderSkeleton } from "@/components/global/loading-state";
 
-const ArchitectureSection = dynamic(
-  () => import("@/components/narrative/03-architecture/architecture-section").then(m => m.ArchitectureSection),
+const ArchitecturePreviewSection = dynamic(
+  () => import("@/components/narrative/03-architecture/architecture-preview-section").then(m => m.ArchitecturePreviewSection),
   { loading: () => <SectionLoaderSkeleton /> }
 );
 const ValueSection = dynamic(
@@ -23,34 +22,27 @@ const CtaSection = dynamic(
 
 /**
  * NetSentry AI — Home Page
- * Assembled Sections:
- * 1. HeroSection (Orbital Sentinel 3D Network)
- * 2. ProblemSection (The SOC Crisis)
- * 3. ArchitectureSection (High-level architecture preview)
- * 4. ValueSection (Enterprise Outcome Story)
- * 5. CtaSection (Final CTA)
+ * Clean, confident introduction that generates curiosity and drives to sub-pages.
  */
 export default function HomePage() {
-
   return (
     <ErrorBoundary>
-      {/* Top Right Live Enterprise API Connection Status Badge */}
-      <ApiHealthBadge />
-
-      <div className="w-full flex flex-col space-y-12">
-        {/* Section 01: Hero (Orbital Sentinel) */}
+      <div className="w-full flex flex-col">
         <HeroSection />
 
-        {/* Section 02: The SOC Crisis (Problem Storytelling Section) */}
+        {/* Network scan divider */}
+        <div className="network-divider max-w-3xl mx-auto" />
+
         <ProblemSection />
 
-        {/* Section 03: The Intelligence Pipeline (High-Level Architecture) */}
-        <ArchitectureSection />
+        <div className="network-divider max-w-3xl mx-auto" />
 
-        {/* Section 10: Enterprise Value (Outcomes over Features) */}
+        <ArchitecturePreviewSection />
+
+        <div className="network-divider max-w-3xl mx-auto" />
+
         <ValueSection />
 
-        {/* Section 11: Final CTA */}
         <CtaSection />
       </div>
     </ErrorBoundary>

@@ -4,82 +4,161 @@ import React from "react";
 import { ErrorBoundary } from "@/components/global/error-boundary";
 import { GlassCard } from "@/components/ui/glass-card";
 
+const API_ENDPOINTS = [
+  {
+    method: "GET",
+    path: "/api/v1/health",
+    desc: "Returns operational status, active mode (SIMULATION/PRODUCTION), and model version.",
+    methodColor: "bg-sky-500/15 text-sky-400",
+  },
+  {
+    method: "POST",
+    path: "/api/v1/predict",
+    desc: "Accepts a 78-feature flow vector and returns XGBoost classification with SHAP waterfall values.",
+    methodColor: "bg-emerald-500/15 text-emerald-400",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/forecast",
+    desc: "Retrieves 60-period Prophet ARIMA projection with yhat, yhat_lower, and yhat_upper values.",
+    methodColor: "bg-sky-500/15 text-sky-400",
+  },
+  {
+    method: "GET",
+    path: "/api/v1/threats",
+    desc: "Returns the latest batch of classified threat alerts with confidence scores and SHAP summaries.",
+    methodColor: "bg-sky-500/15 text-sky-400",
+  },
+];
+
 export default function DocumentationPage() {
   return (
     <ErrorBoundary>
       <div className="w-full pb-24">
-        {/* Header padding to account for fixed navbar */}
-        <div className="pt-32 px-6 max-w-4xl mx-auto w-full">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-extrabold tracking-tight text-white mb-6">
-            Technical <span className="text-sky-400">Documentation</span>
+        <div className="pt-16 pb-12 px-6 max-w-4xl mx-auto w-full text-center space-y-5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-500/10 border border-sky-500/25 text-xs font-medium text-sky-400">
+            Developer Resources
+          </div>
+          <h1 className="font-display font-bold text-4xl md:text-5xl lg:text-6xl tracking-tight text-white leading-[1.1]">
+            <span className="text-gradient">Documentation</span>
           </h1>
-          <p className="text-lg text-slate-400 mb-12">
-            Integration guides, API references, and system architectures for NetSentry AI.
+          <p className="text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+            Integration guides, API references, and deployment instructions
+            for NetSentry AI.
           </p>
+        </div>
 
-          <GlassCard variant="default" className="p-8 md:p-12 mb-8">
-            <h2 className="text-2xl font-display font-bold text-white mb-4">1. System Workflow</h2>
-            <p className="text-slate-300 leading-relaxed mb-6">
-              NetSentry AI operates on a sub-millisecond data pipeline designed to ingest, process, and classify network packets in real-time.
-              The pipeline begins with `tshark` or PCAP files being ingested into our Python preprocessing engine, which normalizes 78 distinct features based on the CICIDS2017 taxonomy.
+        <div className="network-divider max-w-xl mx-auto mb-12" />
+
+        <div className="max-w-3xl mx-auto px-6 space-y-8">
+          {/* System Overview */}
+          <GlassCard variant="default" className="p-8 md:p-10 space-y-6">
+            <h2 className="text-2xl font-display font-bold text-white">
+              System Architecture
+            </h2>
+            <p className="text-slate-300 leading-relaxed">
+              NetSentry AI operates on a sub-millisecond data pipeline designed to
+              ingest, process, and classify network packets in real-time. The system
+              combines eBPF kernel-level packet capture with XGBoost gradient-boosted
+              classification and SHAP explainability.
             </p>
-            <h3 className="text-xl font-display font-semibold text-white mb-3">Backend Stack</h3>
-            <ul className="list-disc pl-5 text-slate-300 space-y-2 mb-6 font-mono text-sm">
-              <li>FastAPI (ASGI REST Framework)</li>
-              <li>XGBoost v2.4 (Core Inference Engine)</li>
-              <li>SHAP (TreeExplainer for Causal Attribution)</li>
-              <li>Prophet (Time-Series Forecasting)</li>
-            </ul>
-            <h3 className="text-xl font-display font-semibold text-white mb-3">Frontend Stack</h3>
-            <ul className="list-disc pl-5 text-slate-300 space-y-2 font-mono text-sm">
-              <li>Next.js 15 (App Router)</li>
-              <li>React 19 & Tailwind CSS</li>
-              <li>React Three Fiber (WebGL Topology)</li>
-              <li>Zustand & React Query</li>
-            </ul>
-          </GlassCard>
 
-          <GlassCard variant="default" className="p-8 md:p-12 mb-8 border-emerald-500/20">
-            <h2 className="text-2xl font-display font-bold text-white mb-4">2. REST API Endpoints</h2>
-            <div className="space-y-4">
-              <div className="p-4 bg-slate-900/50 rounded-lg border border-slate-800">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="px-2 py-1 bg-sky-500/20 text-sky-400 text-xs font-mono rounded">GET</span>
-                  <code className="text-slate-200 font-mono text-sm">/api/v1/health</code>
-                </div>
-                <p className="text-slate-400 text-sm">Returns the current operational status of the inference engine, active mode (SIMULATION/PRODUCTION), and model version.</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-slate-200 uppercase tracking-wider">
+                  Backend
+                </h3>
+                <ul className="space-y-1.5 text-sm text-slate-400">
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+                    FastAPI (ASGI REST)
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    XGBoost v2.4
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
+                    SHAP TreeExplainer
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange-400" />
+                    Prophet Forecasting
+                  </li>
+                </ul>
               </div>
-              <div className="p-4 bg-slate-900/50 rounded-lg border border-slate-800">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="px-2 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-mono rounded">POST</span>
-                  <code className="text-slate-200 font-mono text-sm">/api/v1/predict</code>
-                </div>
-                <p className="text-slate-400 text-sm">Accepts a normalized flow vector of 78 features and returns an XGBoost classification along with SHAP waterfall values.</p>
-              </div>
-              <div className="p-4 bg-slate-900/50 rounded-lg border border-slate-800">
-                <div className="flex items-center gap-3 mb-2">
-                  <span className="px-2 py-1 bg-sky-500/20 text-sky-400 text-xs font-mono rounded">GET</span>
-                  <code className="text-slate-200 font-mono text-sm">/api/v1/forecast</code>
-                </div>
-                <p className="text-slate-400 text-sm">Retrieves the 60-period Prophet ARIMA projection array containing yhat, yhat_lower, and yhat_upper values.</p>
+              <div className="space-y-3">
+                <h3 className="text-sm font-semibold text-slate-200 uppercase tracking-wider">
+                  Frontend
+                </h3>
+                <ul className="space-y-1.5 text-sm text-slate-400">
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white" />
+                    Next.js 15 App Router
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400" />
+                    React 19 & Tailwind CSS
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                    React Three Fiber
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-purple-400" />
+                    Plotly.js & D3.js
+                  </li>
+                </ul>
               </div>
             </div>
           </GlassCard>
 
-          <GlassCard variant="default" className="p-8 md:p-12">
-            <h2 className="text-2xl font-display font-bold text-white mb-4">3. Local Deployment</h2>
-            <p className="text-slate-300 leading-relaxed mb-4">
-              To deploy NetSentry AI in a local environment for testing or modification, you must start both the backend FastAPI server and the Next.js frontend separately.
+          {/* API Reference */}
+          <GlassCard variant="default" className="p-8 md:p-10 space-y-6">
+            <h2 className="text-2xl font-display font-bold text-white">
+              REST API Reference
+            </h2>
+            <div className="space-y-4">
+              {API_ENDPOINTS.map((ep) => (
+                <div
+                  key={ep.path}
+                  className="p-4 bg-slate-950/50 rounded-xl border border-slate-800/50 space-y-2"
+                >
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={`px-2.5 py-1 rounded-md text-[11px] font-mono font-bold ${ep.methodColor}`}
+                    >
+                      {ep.method}
+                    </span>
+                    <code className="text-sm text-slate-200 font-mono">
+                      {ep.path}
+                    </code>
+                  </div>
+                  <p className="text-sm text-slate-400">{ep.desc}</p>
+                </div>
+              ))}
+            </div>
+          </GlassCard>
+
+          {/* Deployment */}
+          <GlassCard variant="default" className="p-8 md:p-10 space-y-6">
+            <h2 className="text-2xl font-display font-bold text-white">
+              Local Deployment
+            </h2>
+            <p className="text-slate-400 leading-relaxed">
+              Start both the FastAPI backend and Next.js frontend for local
+              development and testing.
             </p>
-            <div className="bg-slate-950 p-4 rounded-lg font-mono text-sm text-slate-300 border border-slate-800">
-              <span className="text-slate-500"># 1. Start Backend</span><br />
-              cd netsentry-ai<br />
-              source venv/bin/activate<br />
-              uvicorn netsentry.api.main:app --reload<br /><br />
-              
-              <span className="text-slate-500"># 2. Start Frontend</span><br />
-              cd frontend<br />
-              npm run dev
+            <div className="bg-slate-950 p-5 rounded-xl font-mono text-sm text-slate-300 border border-slate-800/50 space-y-1 leading-relaxed">
+              <div className="text-slate-600"># Clone & install</div>
+              <div>git clone https://github.com/krishmittal2305/NetSentry-AI.git</div>
+              <div>cd NetSentry-AI</div>
+              <div className="mt-3 text-slate-600"># Start backend</div>
+              <div>pip install -r requirements.txt</div>
+              <div>uvicorn netsentry.api.main:app --reload</div>
+              <div className="mt-3 text-slate-600"># Start frontend</div>
+              <div>cd frontend && npm install</div>
+              <div>npm run dev</div>
             </div>
           </GlassCard>
         </div>

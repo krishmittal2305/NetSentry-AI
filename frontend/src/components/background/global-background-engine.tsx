@@ -17,12 +17,13 @@ interface Packet {
   targetIdx: number;
   progress: number;
   speed: number;
-  color: string;
+  isThreat: boolean;
 }
 
 /**
- * 60 FPS High-Performance Canvas background engine rendering floating network nodes,
+ * High-Performance Canvas background engine rendering floating network nodes,
  * animated packet streams along edges, depth layers, and inverse mouse parallax.
+ * Optimized for zero string-allocations in render loop and 32-node max for 60 FPS.
  */
 export function GlobalBackgroundEngine() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -60,7 +61,8 @@ export function GlobalBackgroundEngine() {
     window.addEventListener("mousemove", onMouseMove, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
 
-    const NODE_COUNT = Math.min(65, Math.floor((width * height) / 25000));
+    // Cap node count to 32 for smooth O(N^2) connections without CPU thrashing
+    const NODE_COUNT = Math.min(32, Math.floor((width * height) / 45000));
     const nodes: NodePoint[] = [];
     const packets: Packet[] = [];
 
@@ -69,8 +71,8 @@ export function GlobalBackgroundEngine() {
       nodes.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.35 * layer,
-        vy: (Math.random() - 0.5) * 0.35 * layer,
+        vx: (Math.random() - 0.5) * 0.3 * layer,
+        vy: (Math.random() - 0.5) * 0.3 * layer,
         radius: 1.2 * layer,
         alpha: 0.15 * layer,
         layer,
@@ -78,6 +80,7 @@ export function GlobalBackgroundEngine() {
     }
 
     const maxDistance = 160;
+    const maxDistSq = maxDistance * maxDistance;
     let frameId: number;
 
     const render = () => {
@@ -110,32 +113,31 @@ export function GlobalBackgroundEngine() {
 
           const dx = drawX2 - drawX;
           const dy = drawY2 - drawY;
-          const dist = Math.sqrt(dx * dx + dy * dy);
+          const distSq = dx * dx + dy * dy;
 
-          if (dist < maxDistance) {
+          if (distSq < maxDistSq) {
+            const dist = Math.sqrt(distSq);
             const lineAlpha = (1 - dist / maxDistance) * 0.14;
             ctx.beginPath();
             ctx.moveTo(drawX, drawY);
             ctx.lineTo(drawX2, drawY2);
-            ctx.strokeStyle = `rgba(79, 172, 254, ${lineAlpha})`;
+            ctx.strokeStyle = "#4facfe";
+            ctx.globalAlpha = lineAlpha;
             ctx.lineWidth = 0.8;
             ctx.stroke();
 
             // Randomly spawn traveling packet
             if (
               Math.random() < 0.0015 &&
-              packets.length < 18 &&
+              packets.length < 12 &&
               n.layer === n2.layer
             ) {
-              const isThreat = Math.random() < 0.15;
               packets.push({
                 sourceIdx: i,
                 targetIdx: j,
                 progress: 0,
                 speed: 0.012 + Math.random() * 0.008,
-                color: isThreat
-                  ? "rgba(239, 68, 68, 0.95)" // Threat Red (#ef4444)
-                  : "rgba(16, 185, 129, 0.85)", // Benign Emerald (#10b981)
+                isThreat: Math.random() < 0.15,
               });
             }
           }
@@ -144,61 +146,61 @@ export function GlobalBackgroundEngine() {
         // Draw node
         ctx.beginPath();
         ctx.arc(drawX, drawY, n.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(79, 172, 254, ${n.alpha})`;
+        ctx.fillStyle = "#4facfe";
+        ctx.globalAlpha = n.alpha;
         ctx.fill();
       }
 
-      // Update & render traveling packets
-      for (let k = packets.length - 1; k >= 0; k--) {
-        const p = packets[k];
-        p.progress += p.speed;
-
-        if (p.progress >= 1) {
-          packets.splice(k, 1);
-          continue;
-        }
-
-        const src = nodes[p.sourceIdx];
-        const tgt = nodes[p.targetIdx];
+      // Render traveling packets along edges
+      for (let p = packets.length - 1; p >= 0; p--) {
+        const pkt = packets[p];
+        const src = nodes[pkt.sourceIdx];
+        const tgt = nodes[pkt.targetIdx];
 
         if (!src || !tgt) {
-          packets.splice(k, 1);
+          packets.splice(p, 1);
           continue;
         }
 
-        const px1 = src.x + parallaxX * src.layer;
-        const py1 = src.y + parallaxY * src.layer;
-        const px2 = tgt.x + parallaxX * tgt.layer;
-        const py2 = tgt.y + parallaxY * tgt.layer;
+        pkt.progress += pkt.speed;
+        if (pkt.progress >= 1) {
+          packets.splice(p, 1);
+          continue;
+        }
 
-        const currX = px1 + (px2 - px1) * p.progress;
-        const currY = py1 + (py2 - py1) * p.progress;
+        const srcX = src.x + parallaxX * src.layer;
+        const srcY = src.y + parallaxY * src.layer;
+        const tgtX = tgt.x + parallaxX * tgt.layer;
+        const tgtY = tgt.y + parallaxY * tgt.layer;
+
+        const currX = srcX + (tgtX - srcX) * pkt.progress;
+        const currY = srcY + (tgtY - srcY) * pkt.progress;
 
         ctx.beginPath();
-        ctx.arc(currX, currY, 2.2, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.shadowColor = p.color;
-        ctx.shadowBlur = 8;
+        ctx.arc(currX, currY, pkt.isThreat ? 2.5 : 1.8, 0, Math.PI * 2);
+        ctx.fillStyle = pkt.isThreat ? "#ef4444" : "#10b981";
+        ctx.globalAlpha = 0.95;
         ctx.fill();
-        ctx.shadowBlur = 0; // Reset shadow
       }
 
+      ctx.globalAlpha = 1.0;
       frameId = requestAnimationFrame(render);
     };
 
     frameId = requestAnimationFrame(render);
 
     return () => {
-      cancelAnimationFrame(frameId);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("resize", onResize);
+      cancelAnimationFrame(frameId);
     };
   }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      className="fixed inset-0 pointer-events-none z-10 opacity-70"
+      className="fixed inset-0 pointer-events-none z-0 opacity-80"
+      aria-hidden="true"
     />
   );
 }
