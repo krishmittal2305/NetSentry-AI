@@ -25,17 +25,11 @@ export function CtaSection() {
 
   const handleLaunchDemo = () => {
     resetSimulation();
-    const el = document.getElementById("08-simulator");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    window.location.href = "/soc-demo";
   };
 
   const handleViewArchitecture = () => {
-    const el = document.getElementById("03-architecture");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+    window.location.href = "/platform";
   };
 
   return (
@@ -102,9 +96,7 @@ export function CtaSection() {
           </a>
 
           <a
-            href="https://github.com/krishmittal2305/NetSentry-AI#readme"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/documentation"
             className="inline-flex items-center gap-2 px-5 py-3.5 rounded-button bg-slate-950 hover:bg-slate-900 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white font-mono text-xs uppercase tracking-wider transition-all"
           >
             <BookOpen className="w-4 h-4 text-purple-400" />
